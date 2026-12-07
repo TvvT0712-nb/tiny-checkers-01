@@ -95,7 +95,7 @@ def sr(B,s,d,a,b,y):
  for ix,v in enumerate(ms):
   C=ap(B,v)
   ca=len(v)>2 or abs(Q[v[1]][0]-Q[v[0]][0])==2
-  if ix>=3 and d>=3 and not ca:
+  if ix>=2 and d>=3 and not ca:
    sc=-sr(C,-s,d-2,-b,-al,y+1)
    if sc>al:sc=-sr(C,-s,d-1,-b,-al,y+1)
   else:sc=-sr(C,-s,d-1,-b,-al,y+1)
@@ -119,7 +119,7 @@ def ro(B,s):
  be=ms[0];pr=0
  for d in range(1,13):
   N[0]=0
-  a=pr-40;b=pr+40
+  a=pr-50;b=pr+50
   try:
    sc=sr(B,s,d,a,b,0)
    if sc<=a or sc>=b:sc=sr(B,s,d,-I,I,0)
